@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Apartment {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String
+  type        String   // "apartment" or "studio"
+  size        Int      // in square meters
+  maxGuests   Int
+  priceMin    Int
+  priceMax    Int
+  mainImage   String
+  gallery     String   // JSON stringified array of strings
+  amenities   String   // JSON stringified array of strings
+  featured    Boolean  @default(false)
+
+  // Details
+  bedrooms    Int?
+  bathrooms   Int
+  kitchen     Boolean  @default(true)
+  balcony     Boolean  @default(true)
+  seaView     Boolean  @default(true)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Excursion {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  distance    String?
+  image       String
+  featured    Boolean  @default(false)
+}
